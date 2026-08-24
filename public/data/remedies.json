@@ -1,0 +1,85 @@
+{
+  "classes": [
+    "healthy",
+    "tomato_early_blight",
+    "tomato_late_blight",
+    "corn_common_rust",
+    "potato_early_blight"
+  ],
+  "remedies": {
+    "healthy": {
+      "name": "Healthy Plant Tissue",
+      "severity": "None",
+      "symptoms": "Vibrant leaf coloration with no signs of fungal lesions or viral mottling.",
+      "organic": ["Maintain regular drip irrigation.", "Continue routine compost feeding."],
+      "chemical": ["No chemical intervention needed."],
+      "prevention": ["Regular crop scouting every 3–4 days."]
+    },
+    "tomato_early_blight": {
+      "name": "Tomato Early Blight",
+      "pathogen": "Alternaria solani",
+      "severity": "Moderate",
+      "symptoms": "Dark brown circular spots with concentric target-like rings on older leaves.",
+      "organic": [
+        "Spray organic copper octanoate (soap) every 7–10 days.",
+        "Prune and destroy infected lower leaves immediately."
+      ],
+      "chemical": [
+        "Mancozeb 75% WP @ 2.0g/L water at early onset.",
+        "Chlorothalonil 75% WP @ 1.5g/L water."
+      ],
+      "prevention": [
+        "Avoid overhead sprinkler irrigation.",
+        "Rotate solanaceous crops on a 3-year cycle."
+      ]
+    },
+    "tomato_late_blight": {
+      "name": "Tomato Late Blight",
+      "pathogen": "Phytophthora infestans",
+      "severity": "Critical",
+      "symptoms": "Large, irregular water-soaked lesions turning dark brown with white fungal growth underneath.",
+      "organic": [
+        "Apply Trichoderma viride bio-fungicide formulation.",
+        "Remove and safely burn severely infected plants."
+      ],
+      "chemical": [
+        "Metalaxyl 8% + Mancozeb 64% WP @ 2.5g/L water.",
+        "Cymoxanil 8% + Mancozeb 64% WP @ 2g/L water."
+      ],
+      "prevention": [
+        "Ensure wide row spacing to maximize airflow.",
+        "Apply preventative bio-stimulants prior to wet weather."
+      ]
+    },
+    "corn_common_rust": {
+      "name": "Corn Common Rust",
+      "pathogen": "Puccinia sorghi",
+      "severity": "Moderate",
+      "symptoms": "Small, powdery golden-brown to cinnamon pustules scattered on upper leaf surfaces.",
+      "organic": [
+        "Apply neem seed kernel extract (5%) as a foliar barrier."
+      ],
+      "chemical": [
+        "Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1ml/L water."
+      ],
+      "prevention": [
+        "Plant certified rust-resistant hybrid varieties."
+      ]
+    },
+    "potato_early_blight": {
+      "name": "Potato Early Blight",
+      "pathogen": "Alternaria solani",
+      "severity": "Moderate",
+      "symptoms": "Brown-black angular necrotic spots on mature foliage.",
+      "organic": [
+        "Foliar spray of Bacillus subtilis biological control agent."
+      ],
+      "chemical": [
+        "Propineb 70% WP @ 2g/L water."
+      ],
+      "prevention": [
+        "Ensure balanced nitrogen and potassium fertilization."
+      ]
+    }
+  }
+}

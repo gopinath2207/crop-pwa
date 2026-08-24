@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-agri-50: #f2f9f3;
+  --color-agri-500: #1b873f;
+  --color-agri-600: #146c31;
+  --color-agri-700: #0f5224;
+  --color-agri-900: #083015;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
