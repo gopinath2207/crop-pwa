@@ -1,73 +1,67 @@
-import * as tf from '@tensorflow/tfjs';
+import * as tmImage from '@teachablemachine/image';
 
 let model = null;
 let knowledgeBase = null;
 
 export async function initAI() {
   try {
-    // 1. Fetch offline database
+    // 1. Fetch our offline remedies database
     const res = await fetch('/data/remedies.json');
     knowledgeBase = await res.json();
 
-    // 2. Load model from public directory (TF.js uses WebGL)
-    await tf.ready();
-    model = await tf.loadLayersModel('/model/model.json');
+    // 2. Point to the real model files in your public folder
+    const modelURL = "/model/model.json";
+    const metadataURL = "/model/metadata.json";
 
-    // 3. Warm up GPU/CPU tensor pipeline
-    const dummy = tf.zeros([1, 224, 224, 3]);
-    model.predict(dummy).dispose();
-    dummy.dispose();
-
+    // 3. Load the actual neural network into memory
+    model = await tmImage.load(modelURL, metadataURL);
+    
     return { ready: true };
   } catch (err) {
-    console.warn('Local model weights not found. Running in demo inference mode.', err);
-    return { ready: true, demoMode: true };
+    console.error('Failed to load the real model. Check public/model/ files.', err);
+    throw err;
   }
 }
 
 export async function runInference(canvasElement) {
+  if (!model) throw new Error("AI Engine is not loaded yet.");
+  
   if (!knowledgeBase) {
     const res = await fetch('/data/remedies.json');
     knowledgeBase = await res.json();
   }
 
-  // Preprocessing: Resize & Normalize to [-1, 1] or [0, 1]
-  const tensor = tf.tidy(() => {
-    const img = tf.browser.fromPixels(canvasElement);
-    const resized = tf.image.resizeBilinear(img, [224, 224]);
-    const normalized = resized.div(255.0); // MobileNet normalization
-    return normalized.expandDims(0);
+  // 1. Run actual inference on the image from the camera
+  const predictions = await model.predict(canvasElement);
+
+  // 2. Sort to find the highest probability match
+  let maxProb = 0;
+  let predictedClassName = "";
+
+  predictions.forEach(prediction => {
+    if (prediction.probability > maxProb) {
+      maxProb = prediction.probability;
+      predictedClassName = prediction.className; // e.g., "tomato_early_blight"
+    }
   });
 
-  let maxProb = 0;
-  let predictedClassIndex = 0;
-
-  if (model) {
-    const predictions = await model.predict(tensor).data();
-    tensor.dispose();
-
-    for (let i = 0; i < predictions.length; i++) {
-      if (predictions[i] > maxProb) {
-        maxProb = predictions[i];
-        predictedClassIndex = i;
-      }
-    }
-  } else {
-    // Fallback simulation for testing UI before loading custom .bin weights
-    tensor.dispose();
-    await new Promise((r) => setTimeout(r, 400));
-    maxProb = 0.92;
-    predictedClassIndex = 1; // Tomato early blight
-  }
-
-  const classKey = knowledgeBase.classes[predictedClassIndex];
+  // 3. Match the AI's predicted class to our local JSON data
+  const classKey = predictedClassName;
   const remedyData = knowledgeBase.remedies[classKey];
 
+  // 4. Return the real results to the UI
   return {
     classKey,
     confidence: maxProb,
     confidencePercent: Math.round(maxProb * 100),
-    isConfident: maxProb >= 0.85, // 85% Confidence Shield
-    data: remedyData,
+    isConfident: maxProb >= 0.85, // Safety shield remains active
+    data: remedyData || {
+      name: "Unknown Disease",
+      severity: "Unknown",
+      symptoms: "The model detected something, but it is not in our database.",
+      organic: ["Consult an expert."],
+      chemical: ["Do not apply chemicals."],
+      prevention: ["Isolate the plant."]
+    },
   };
 }
